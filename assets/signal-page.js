@@ -180,6 +180,8 @@
     let DB = lsGet(LS) || { pages: {}, updated: 0, dirty: false };
     DB.pages = DB.pages || {}; DB.defaults = DB.defaults || {};
     const defKey = cfg.defKey || cfg.key;   // 美股頁兩組共用一份清單，但各有自己的預設
+    const grp = cfg.grpName ? esc(cfg.grpName) : "";   // 美股頁：目前是哪一組（例如「S&P 500 組」），寫在標題和按鈕上避免設錯組
+    const otherDefs = cfg.otherGroups || [];           // 其他組的 [預設鍵, 組名]，用來標示「這組是別組的預設」
     const defItem = () => list().find(m => m.id === DB.defaults[defKey]) || null;
     // 左側「預設參數」欄位和說明，跟著目前的預設更新
     const defInputs = [...document.querySelectorAll("#f input[disabled]")], defHint = [...document.querySelectorAll("#f p.hint")].find(p => /一定會列在結果裡/.test(p.textContent));
@@ -195,16 +197,16 @@
 
     // 介面：放在「另外測試自訂參數」上方；儲存欄位放進自訂參數區
     const chk = $("useCustom").closest("label");
-    chk.insertAdjacentHTML("beforebegin", `<h4>我的參數</h4><div id="myList" class="myl"></div><p class="hint" id="mySync" style="margin:0"></p>`);
+    chk.insertAdjacentHTML("beforebegin", `<h4>我的參數${grp ? `（${grp}）` : ""}</h4><div id="myList" class="myl"></div><p class="hint" id="mySync" style="margin:0"></p>`);
     $("customBox").insertAdjacentHTML("beforeend", `<div class="mysave"><input id="myName" placeholder="幫這組參數取個名字（可空白）"><button type="button" id="mySave">儲存</button></div>`);
 
     function draw() {
       const L = list(), nShow = L.filter(m => m.show).length;
       drawDefault();
       const dId = DB.defaults[defKey];
-      $("myList").innerHTML = L.length ? L.map(m => `<div class="myp${m.id === dId ? " isdef" : ""}"><label class="chk"><input type="checkbox" data-show="${m.id}" ${m.show ? "checked" : ""} ${!m.show && nShow >= MAXSHOW ? "disabled" : ""}><span>${m.id === dId ? '<span class="defstar" title="目前的預設">⭐ 預設</span> ' : ""}<b>${esc(m.name)}</b>${m.name !== cfg.fmt(m.ps) ? `<br><span class="sub">${cfg.fmt(m.ps)}</span>` : ""}</span></label>
-          <span class="myb">${m.id === dId ? `<button type="button" class="minib" data-undef="1" title="改回原始預設 ${cfg.fmt(cfg.DEF)}">取消預設</button>` : `<button type="button" class="minib" data-def="${m.id}" title="比較表的「預設」和市場儀表板都改用這組">設為預設</button>`}<button type="button" class="minib" data-fill="${m.id}" title="把這組參數填進自訂參數欄位">填入</button><button type="button" class="minib del" data-del="${m.id}">刪除</button></span></div>`).join("")
-        + `<p class="hint" style="margin:2px 0 0">勾選的參數會加進比較表（最多 ${MAXSHOW} 組）。按「設為預設」後，比較表的「預設」和市場儀表板都會改用那一組${dId ? `；按「取消預設」改回原始預設 ${cfg.fmt(cfg.DEF)}` : ""}。</p>`
+      $("myList").innerHTML = L.length ? L.map(m => `<div class="myp${m.id === dId ? " isdef" : ""}"><label class="chk"><input type="checkbox" data-show="${m.id}" ${m.show ? "checked" : ""} ${!m.show && nShow >= MAXSHOW ? "disabled" : ""}><span>${m.id === dId ? '<span class="defstar" title="目前的預設">⭐ 預設</span> ' : ""}<b>${esc(m.name)}</b>${m.name !== cfg.fmt(m.ps) ? `<br><span class="sub">${cfg.fmt(m.ps)}</span>` : ""}${otherDefs.filter(([k]) => DB.defaults[k] === m.id).map(([, n]) => `<br><span class="sub">（目前是 ${esc(n)}的預設）</span>`).join("")}</span></label>
+          <span class="myb">${m.id === dId ? `<button type="button" class="minib" data-undef="1" title="${grp}改回原始預設 ${cfg.fmt(cfg.DEF)}">取消${grp ? " " + grp : ""}預設</button>` : `<button type="button" class="minib" data-def="${m.id}" title="${grp}的比較表「預設」和市場儀表板都改用這組">設為${grp ? " " + grp : ""}預設</button>`}<button type="button" class="minib" data-fill="${m.id}" title="把這組參數填進自訂參數欄位">填入</button><button type="button" class="minib del" data-del="${m.id}">刪除</button></span></div>`).join("")
+        + `<p class="hint" style="margin:2px 0 0">勾選的參數會加進比較表（最多 ${MAXSHOW} 組）。${grp ? `兩組共用這份清單，但預設各自設定。按「設為 ${grp}預設」後，${grp}的比較表「預設」和市場儀表板都會改用那一組，另一組不受影響${dId ? `；按「取消 ${grp}預設」改回原始預設 ${cfg.fmt(cfg.DEF)}` : ""}。` : `按「設為預設」後，比較表的「預設」和市場儀表板都會改用那一組${dId ? `；按「取消預設」改回原始預設 ${cfg.fmt(cfg.DEF)}` : ""}。`}</p>`
         : `<p class="hint" style="margin:0">還沒有存任何參數。勾選下方「另外測試自訂參數」輸入後按「儲存」，或在最佳化結果旁按「存成我的參數」。</p>`;
       const t = cloud.at ? cloud.at.toLocaleTimeString("zh-TW", { hour: "2-digit", minute: "2-digit" }) : "";
       $("mySync").innerHTML = cloud.st === "none" ? "只存在這台電腦的瀏覽器。在「正二再平衡回測 → 我的部位」設定 GitHub 同步後，這裡會自動用同一組設定同步。"

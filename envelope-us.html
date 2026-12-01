@@ -44,7 +44,7 @@
 <script src="assets/common.js?v=1127a"></script>
 <script src="assets/signal-bt.js?v=1127a"></script>
 <script src="assets/strategies.js?v=1127a"></script>
-<script src="assets/signal-page.js?v=1127a"></script>
+<script src="assets/signal-page.js?v=1201a"></script>
 <script>
 document.getElementById("parI").innerHTML = ETUI.info("中軌是指數收盤價的簡單移動平均（SMA）。上軌、下軌分別是中軌往上 x%、往下 y%。兩條線之間是「緩衝區」：價格在裡面來回時不交易，可以減少在均線附近反覆進出。x＝0 就是「站上均線就買」，y＝0 就是「跌破均線就賣」。");
 (function(){
@@ -88,6 +88,8 @@ document.getElementById("parI").innerHTML = ETUI.info("中軌是指數收盤價�
     aFrom: "1999-01-04", defStart: "2000-01-03", minStart: "1999-07-01",
     key: "envelope-us",
     defKey: "envelope-us:" + G,
+    grpName: G === "sp" ? "S&P 500 組" : "Nasdaq 組",
+    otherGroups: G === "sp" ? [["envelope-us:nq", "Nasdaq 組"]] : [["envelope-us:sp", "S&P 500 組"]],
     fillCustom: ps => { $("cN").value = ps.n; $("cX").value = ps.x; $("cY").value = ps.y; },
     DEF: GRP.DEF,
     fmt: ps => `${ps.n}日 +${pct(ps.x)}／−${pct(ps.y)}`,
