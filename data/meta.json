@@ -39,8 +39,8 @@
    "kind": "etf",
    "ccy": "USD",
    "first": "2008-06-26",
-   "last": "2026-12-02",
-   "rows": 4638,
+   "last": "2026-12-03",
+   "rows": 4639,
    "source": "yahoo-chart",
    "fix_version": "7c5ad25f5b"
   },
@@ -50,8 +50,8 @@
    "kind": "etf",
    "ccy": "USD",
    "first": "2010-09-09",
-   "last": "2026-12-02",
-   "rows": 4083,
+   "last": "2026-12-03",
+   "rows": 4084,
    "source": "yahoo-chart",
    "fix_version": "7c5ad25f5b"
   },
@@ -61,8 +61,8 @@
    "kind": "etf",
    "ccy": "USD",
    "first": "1999-03-10",
-   "last": "2026-12-02",
-   "rows": 6977,
+   "last": "2026-12-03",
+   "rows": 6978,
    "source": "yahoo-chart",
    "fix_version": "7c5ad25f5b"
   },
@@ -72,8 +72,8 @@
    "kind": "etf",
    "ccy": "USD",
    "first": "2006-06-21",
-   "last": "2026-12-02",
-   "rows": 5145,
+   "last": "2026-12-03",
+   "rows": 5146,
    "source": "yahoo-chart",
    "fix_version": "7c5ad25f5b"
   },
@@ -83,8 +83,8 @@
    "kind": "etf",
    "ccy": "USD",
    "first": "2007-04-10",
-   "last": "2026-12-02",
-   "rows": 4945,
+   "last": "2026-12-03",
+   "rows": 4946,
    "source": "yahoo-chart",
    "fix_version": "7c5ad25f5b"
   },
@@ -105,8 +105,8 @@
    "kind": "index",
    "ccy": "USD",
    "first": "1927-12-30",
-   "last": "2026-12-02",
-   "rows": 24848,
+   "last": "2026-12-03",
+   "rows": 24849,
    "source": "yahoo-chart",
    "fix_version": "7c5ad25f5b"
   },
@@ -116,8 +116,8 @@
    "kind": "index",
    "ccy": "USD",
    "first": "1988-01-04",
-   "last": "2026-12-02",
-   "rows": 9803,
+   "last": "2026-12-03",
+   "rows": 9804,
    "source": "yahoo-chart",
    "fix_version": "7c5ad25f5b"
   },
@@ -138,8 +138,8 @@
    "kind": "index",
    "ccy": "USD",
    "first": "1985-10-01",
-   "last": "2026-12-02",
-   "rows": 10373,
+   "last": "2026-12-03",
+   "rows": 10374,
    "source": "yahoo-chart",
    "fix_version": "7c5ad25f5b"
   },
@@ -160,8 +160,8 @@
    "kind": "etf",
    "ccy": "USD",
    "first": "2006-06-21",
-   "last": "2026-12-02",
-   "rows": 5145,
+   "last": "2026-12-03",
+   "rows": 5146,
    "source": "yahoo-chart",
    "fix_version": "7c5ad25f5b"
   },
@@ -171,12 +171,12 @@
    "kind": "index",
    "ccy": "USD",
    "first": "1971-02-05",
-   "last": "2026-12-02",
-   "rows": 14074,
+   "last": "2026-12-03",
+   "rows": 14075,
    "source": "yahoo-chart",
    "fix_version": "7c5ad25f5b"
   }
  },
- "updated": "2026-12-03 20:00",
+ "updated": "2026-12-04 05:48",
  "fix_version": "7c5ad25f5b"
 }
