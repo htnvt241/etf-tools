@@ -2,6 +2,8 @@
 
 台股、美股 ETF 的回測與市場儀表板。純網頁（HTML + JavaScript），放在 GitHub Pages，不需要伺服器。
 
+目前做到哪裡、各策略的觀察、待辦和例行維護，記在 [STATUS.md](STATUS.md)。
+
 ## 頁面
 
 - **市場儀表板**（`index.html`）：台灣加權指數、S&P 500，以及各 ETF 的最新報酬
