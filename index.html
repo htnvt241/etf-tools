@@ -32,23 +32,15 @@
 <script src="assets/chart.js?v=1127a"></script>
 <script src="assets/common.js?v=1127a"></script>
 <script src="assets/signal-bt.js?v=1127a"></script>
-<script src="assets/strategies.js?v=1127a"></script>
+<script src="assets/strategies.js?v=1205a"></script>
 <script src="assets/signal-page.js?v=1205a"></script>
 <script>
 // ---- 市場技術多空：各策略預設參數的最近一次買賣（規則和策略頁共用 assets/strategies.js） ----
 (function(){
-  const US_DEF = { sp: { n: 150, x: 2, y: 4.5 }, nq: { n: 200, x: 5.5, y: 6 } };
   const short = { kalman: ps => `${ps.s}／${ps.l}`, envelope: ps => `${ps.n}／+${+ps.x}／−${+ps.y}`, kd: ps => `KD ${ps.n}` };
-  // [市場, 策略名稱, 連結, 規則, 預設參數的鍵, 原始預設, A 的資料起點, [[指數代號, 顯示名稱], ...]]
-  const ROWS = [
-    ["tw", "Kalman 趨勢", "kalman.html", "kalman", "kalman", ST.kalman.DEF, "2003-01-02", [["TWRI", "報酬指數"], ["TWII", "加權指數"]]],
-    ["tw", "均線包絡", "envelope.html", "envelope", "envelope", ST.envelope.DEF, "2003-01-02", [["TWRI", "報酬指數"], ["TWII", "加權指數"]]],
-    ["tw", "月KD", "kd.html", "kd", "kd", ST.kd.DEF, "2003-01-02", [["TWRI", "報酬指數"], ["TWII", "加權指數"]]],
-    ["us", "均線包絡", "envelope-us.html?g=sp", "envelope", "envelope-us:sp", US_DEF.sp, "1999-01-04", [["GSPC", "標普 500"], ["SP500TR", "標普 500 報酬"]]],
-    ["us", "均線包絡", "envelope-us.html?g=nq", "envelope", "envelope-us:nq", US_DEF.nq, "1999-01-04", [["IXIC", "那斯達克綜合"], ["NDX", "那斯達克 100"]]],
-  ];
+  // 表格定義與計算在 assets/strategies.js 的 ST.DASH／ST.dash（和每日 Telegram 通知共用）
   const D = {};
-  const keys = ["TWRI", "TWII", "GSPC", "SP500TR", "IXIC", "NDX"];
+  const keys = ST.DASH_KEYS;
   Promise.all([...keys.map(k => ET.load(k).then(s => D[k] = s)), ST.kd.loadHL()]).then(() => {
     render(SPage.loadDefaults(render, srcNote));
   }).catch(e => { ["sig-tw", "sig-us"].forEach(id => document.getElementById(id).innerHTML = `<tbody><tr><td class="err">讀取失敗：${e.message}</td></tr></tbody>`); });
@@ -66,15 +58,11 @@
       + tip("在「正二再平衡回測 → 我的部位」設定 GitHub 同步後，這裡會改用你在電腦上設的預設。");
     el.innerHTML = h;
   }
-  const A = {};
-  function series(k, from) { const key = k + from; if (!A[key]) { const s = D[k], i0 = ET.lowerBound(s.dates, from); A[key] = { dates: s.dates.slice(i0), px: Float64Array.from(s.adj.slice(i0)) }; } return A[key]; }
   const yr = d => `<span class="yr">${d.slice(0, 5)}</span>${d.slice(5)}`;   // 手機上省略年份
   function render(defs) {
     const out = { tw: "", us: "" };
-    ROWS.forEach(([mk, name, href, rule, dk, def, from, sigs], gi) => {
-      const my = defs[dk], ps = my ? my.ps : def;
-      sigs.forEach(([k, label], si) => {
-        const r = ST[rule].last(series(k, from), k, ps);
+    ST.dash(D, defs).forEach(({ mk, name, href, rule, ps, my, out: sigs }) => {
+      sigs.forEach(({ label, r }, si) => {
         const act = r ? `<b class="${r.act === "買進" ? "pos" : "neg"}">${r.act}</b>` : "—";
         out[mk] += `<tr class="${si === 0 && out[mk] ? "gap" : ""}">
           <td class="l">${si === 0 ? `<a href="${href}">${name}</a>` : ""}</td><td class="l">${label}</td>

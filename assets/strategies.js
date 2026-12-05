@@ -93,5 +93,26 @@
       return lj < 0 ? null : { act, sig: a.dates[lj], trade: a.dates[lj + 1] || null, pos };
     };
   });
+  // ---- 市場儀表板「市場技術多空」的表格定義與計算（網站和每日 Telegram 通知 scripts/notify.mjs 共用，保證兩邊一樣） ----
+  // mk 市場、name 策略名稱、href 連結、rule 規則、dk 預設參數的鍵、def 原始預設、from A 的資料起點、sigs [[指數代號, 顯示名稱], ...]
+  const US_DEF = { sp: { n: 150, x: 2, y: 4.5 }, nq: { n: 200, x: 5.5, y: 6 } };   // 要和 envelope-us.html 的兩組預設一致
+  ST.DASH = [
+    { mk: "tw", name: "Kalman 趨勢", href: "kalman.html", rule: "kalman", dk: "kalman", def: kalman.DEF, from: "2003-01-02", sigs: [["TWRI", "報酬指數"], ["TWII", "加權指數"]] },
+    { mk: "tw", name: "均線包絡", href: "envelope.html", rule: "envelope", dk: "envelope", def: envelope.DEF, from: "2003-01-02", sigs: [["TWRI", "報酬指數"], ["TWII", "加權指數"]] },
+    { mk: "tw", name: "月KD", href: "kd.html", rule: "kd", dk: "kd", def: kd.DEF, from: "2003-01-02", sigs: [["TWRI", "報酬指數"], ["TWII", "加權指數"]] },
+    { mk: "us", name: "均線包絡", grp: "S&P 500", href: "envelope-us.html?g=sp", rule: "envelope", dk: "envelope-us:sp", def: US_DEF.sp, from: "1999-01-04", sigs: [["GSPC", "標普 500"], ["SP500TR", "標普 500 報酬"]] },
+    { mk: "us", name: "均線包絡", grp: "Nasdaq", href: "envelope-us.html?g=nq", rule: "envelope", dk: "envelope-us:nq", def: US_DEF.nq, from: "1999-01-04", sigs: [["IXIC", "那斯達克綜合"], ["NDX", "那斯達克 100"]] },
+  ];
+  ST.DASH_KEYS = ["TWRI", "TWII", "GSPC", "SP500TR", "IXIC", "NDX"];
+  // D：{ 代號: ET.load 讀到的資料 }；defs：{ 預設參數的鍵: { name, ps } }（使用者指定的預設）
+  // 回傳每個策略一列：{ ...DASH 的欄位, ps（實際用的參數）, my（使用者指定的預設，沒有就是 undefined）, out: [{ k, label, last（指數最後一天）, r（最近一次買賣） }] }
+  const dashA = {};
+  ST.dash = function (D, defs) {
+    const series = (k, from) => { const key = k + from + ":" + D[k].dates.length; if (!dashA[key]) { const s = D[k], i0 = SB.lowerBound(s.dates, from); dashA[key] = { dates: s.dates.slice(i0), px: Float64Array.from(s.adj.slice(i0)) }; } return dashA[key]; };
+    return ST.DASH.map(row => {
+      const my = defs[row.dk], ps = my ? my.ps : row.def;
+      return Object.assign({}, row, { ps, my, out: row.sigs.map(([k, label]) => { const a = series(k, row.from); return { k, label, last: a.dates[a.dates.length - 1], r: ST[row.rule].last(a, k, ps) }; }) });
+    });
+  };
   G.ST = ST;
 })(typeof self !== "undefined" ? self : this);

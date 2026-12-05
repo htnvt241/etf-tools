@@ -8,7 +8,12 @@ on:
     # GitHub 的排程偶爾會延遲或漏跑，多排兩個備援時間（資料沒變就不會產生新紀錄）
     - cron: "37 9 * * 1-5"    # 台灣 17:37
     - cron: "11 1 * * 2-6"    # 台灣 09:11
+  # 15:00 由外部定時服務 cron-job.org 用 GitHub API 觸發（GitHub 自己的排程常延遲 2～4 小時），用來準時送 Telegram 通知
   workflow_dispatch:           # 也可以在 GitHub 網頁上手動按「Run workflow」
+    inputs:
+      notify_test:
+        description: "傳一則 Telegram 測試訊息（填 1）"
+        required: false
 
 permissions:
   contents: write
@@ -26,10 +31,22 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
       - name: 安裝套件
         run: pip install requests yfinance
       - name: 抓最新股價並檢查
         run: python scripts/update_data.py
+      - name: 今天要送通知、但台股當天資料還沒到 → 每 10 分鐘重抓一次（最多等到 16:30）
+        if: always()
+        continue-on-error: true
+        run: |
+          for i in 1 2 3; do
+            node scripts/notify.mjs --need-wait || break
+            echo "等 10 分鐘再抓一次"; sleep 600
+            python scripts/update_data.py || true
+          done
       - name: 有變動就存回專案
         run: |
           git config user.name "github-actions[bot]"
@@ -40,6 +57,22 @@ jobs:
           else
             git commit -m "更新股價 $(TZ=Asia/Taipei date +'%Y-%m-%d %H:%M')"
             git push
+          fi
+      - name: Telegram 通知市場技術多空（每天一次）
+        if: always()
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          PARAMS_TOKEN: ${{ secrets.PARAMS_TOKEN }}
+          NOTIFY_TEST: ${{ github.event.inputs.notify_test }}
+        run: |
+          if [ "$NOTIFY_TEST" = "1" ]; then node scripts/notify.mjs --test; exit $?; fi
+          node scripts/notify.mjs
+          git add data/notify.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "記錄 Telegram 通知 $(TZ=Asia/Taipei date +'%Y-%m-%d %H:%M')"
+            for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
           fi
       - name: 資料檢查有問題就開 Issue 通知（會寄 email）
         env:
