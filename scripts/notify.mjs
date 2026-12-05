@@ -112,10 +112,9 @@ function checkLine() {
 async function send(text) {
   const token = process.env.TELEGRAM_BOT_TOKEN, chat = process.env.TELEGRAM_CHAT_ID;
   if (!token || !chat) throw new Error("沒有設定 TELEGRAM_BOT_TOKEN 或 TELEGRAM_CHAT_ID");
-  const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   const r = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
     method: "POST", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ chat_id: chat, text: `<pre>${esc(text)}</pre>`, parse_mode: "HTML", disable_web_page_preview: true }),
+    body: JSON.stringify({ chat_id: chat, text, disable_web_page_preview: true }),   // 一般文字（不用等寬字型的程式碼框，字才不會變小）
   });
   const j = await r.json().catch(() => ({}));
   if (!r.ok || !j.ok) throw new Error(`Telegram 傳送失敗：HTTP ${r.status} ${j.description || ""}`);
