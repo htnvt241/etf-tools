@@ -264,19 +264,22 @@
     return { list, add, def: defItem };
   }
   // 市場儀表板用：讀出各策略目前的預設參數。先回傳這台電腦存的，有設定 GitHub 同步時再讀 GitHub 上的版本（onRemote）
-  function loadDefaults(onRemote) {
+  // onStatus(st)：告訴儀表板參數從哪裡來。st.src = local（這台裝置，沒設同步）／loading／github／newer（這台有較新、未同步的修改）／err
+  function loadDefaults(onRemote, onStatus) {
     const pick = db => { const out = {}; if (!db || !db.pages) return out;
       Object.entries(db.defaults || {}).forEach(([dk, id]) => { const page = dk.split(":")[0], m = (db.pages[page] || []).find(x => x.id === id); if (m) out[dk] = { name: m.name, ps: m.ps }; });
       return out; };
-    const local = lsGet(LS), GH = lsGet(LS_GH);
+    const local = lsGet(LS), GH = lsGet(LS_GH), st = s => { if (onStatus) onStatus(s); };
     if (GH && GH.token && onRemote) {
+      st({ src: "loading" });
       fetch(`https://api.github.com/repos/${encodeURIComponent(GH.owner)}/${encodeURIComponent(GH.repo)}/contents/${GH_PATH}`, { cache: "no-store", headers: { Authorization: "Bearer " + GH.token, Accept: "application/vnd.github+json" } })
-        .then(r => r.ok ? r.json() : null).then(j => {
-          if (!j) return; const remote = JSON.parse(b64d(j.content));
-          if (local && local.dirty && local.updated > (remote.updated || 0)) return;   // 這台電腦有較新的、還沒同步的修改
-          onRemote(pick(remote));
-        }).catch(() => {});
-    }
+        .then(r => { if (r.status === 404) return { missing: true }; if (!r.ok) throw { code: r.status }; return r.json(); }).then(j => {
+          if (j.missing) { st({ src: "github", updated: 0, n: 0 }); onRemote({}); return; }
+          const remote = JSON.parse(b64d(j.content));
+          if (local && local.dirty && local.updated > (remote.updated || 0)) { st({ src: "newer" }); return; }   // 這台電腦有較新的、還沒同步的修改
+          const d = pick(remote); st({ src: "github", updated: remote.updated || 0, n: Object.keys(d).length }); onRemote(d);
+        }).catch(e => st({ src: "err", msg: ghErr(e) }));
+    } else st({ src: "local", n: Object.keys(pick(local)).length });
     return pick(local);
   }
   window.SPage = { init, loadDefaults };

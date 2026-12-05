@@ -13,6 +13,7 @@
   <section class="card"><h3>台灣</h3><div class="tw"><table class="sigt" id="sig-tw"><tbody><tr><td class="loading">讀取中…</td></tr></tbody></table></div></section>
   <section class="card"><h3>美國</h3><div class="tw"><table class="sigt" id="sig-us"><tbody><tr><td class="loading">讀取中…</td></tr></tbody></table></div></section>
 </div>
+<p class="note" id="sigsrc" style="margin:4px 0 0"></p>
 
 <div class="section-t">市場指數</div>
 <div class="two" id="idx">
@@ -32,7 +33,7 @@
 <script src="assets/common.js?v=1127a"></script>
 <script src="assets/signal-bt.js?v=1127a"></script>
 <script src="assets/strategies.js?v=1127a"></script>
-<script src="assets/signal-page.js?v=1201a"></script>
+<script src="assets/signal-page.js?v=1205a"></script>
 <script>
 // ---- 市場技術多空：各策略預設參數的最近一次買賣（規則和策略頁共用 assets/strategies.js） ----
 (function(){
@@ -49,8 +50,22 @@
   const D = {};
   const keys = ["TWRI", "TWII", "GSPC", "SP500TR", "IXIC", "NDX"];
   Promise.all([...keys.map(k => ET.load(k).then(s => D[k] = s)), ST.kd.loadHL()]).then(() => {
-    render(SPage.loadDefaults(render));
+    render(SPage.loadDefaults(render, srcNote));
   }).catch(e => { ["sig-tw", "sig-us"].forEach(id => document.getElementById(id).innerHTML = `<tbody><tr><td class="err">讀取失敗：${e.message}</td></tr></tbody>`); });
+  // 這台裝置的參數從哪裡來（GitHub 同步／只存在這台／原始預設）
+  const tip = t => `<button type="button" class="info" aria-label="說明" data-tip="${t}">i</button>`;
+  const when = ms => { const d = new Date(ms), p = n => String(n).padStart(2, "0"); return `${d.getFullYear()}/${p(d.getMonth() + 1)}/${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; };
+  function srcNote(s) {
+    const el = document.getElementById("sigsrc"); let h;
+    if (s.src === "loading") h = "參數來源：正在讀取 GitHub 上的預設…";
+    else if (s.src === "github") h = s.n ? `參數來源：✓ 已從 GitHub 讀到你的預設（${s.n} 組${s.updated ? "，最後修改 " + when(s.updated) : ""}），跟電腦上設的一樣。`
+      : "參數來源：已連上 GitHub，但你還沒把任何一組參數設為預設，所以全部用原始預設。";
+    else if (s.src === "newer") h = "參數來源：這台裝置有比 GitHub 新、還沒同步上去的修改，暫時用這台的版本。打開任一策略頁就會自動上傳。";
+    else if (s.src === "err") h = `參數來源：<span class="neg">讀取 GitHub 失敗（${s.msg}）</span>，暫時用這台裝置存的版本。`;
+    else h = (s.n ? "參數來源：只存在這台裝置的瀏覽器（沒有設定 GitHub 同步）。" : "參數來源：<b>原始預設</b>（這台裝置沒有設定 GitHub 同步，也沒有存過自己的預設）。")
+      + tip("在「正二再平衡回測 → 我的部位」設定 GitHub 同步後，這裡會改用你在電腦上設的預設。");
+    el.innerHTML = h;
+  }
   const A = {};
   function series(k, from) { const key = k + from; if (!A[key]) { const s = D[k], i0 = ET.lowerBound(s.dates, from); A[key] = { dates: s.dates.slice(i0), px: Float64Array.from(s.adj.slice(i0)) }; } return A[key]; }
   const yr = d => `<span class="yr">${d.slice(0, 5)}</span>${d.slice(5)}`;   // 手機上省略年份
