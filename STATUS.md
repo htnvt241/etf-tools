@@ -24,6 +24,7 @@
 | 美股頁「我的參數」標題與按鈕寫出目前是哪一組（避免設錯組的預設） | 2026-12-01 |
 | 市場儀表板「市場技術多空」下方加「參數來源」（GitHub 同步／只存在這台／原始預設／同步失敗） | 2026-12-05 |
 | `etf-tools-data`（我的參數、正二部位同步用）改成私人 | 2026-12-05 |
+| 每日 Telegram 通知「市場技術多空」（週一到週五 15:00 由 cron-job.org 觸發，GitHub 排程備援；Secrets 與 cron-job.org 已設定、測試成功） | 2026-12-05 |
 
 ## 資料狀況（2026-12-04 查看）
 
@@ -46,10 +47,7 @@
 
 ## 進行中
 
-- 每日 Telegram 通知「市場技術多空」：程式已完成（2026-12-05），等我做完設定：
-  - [ ] etf-tools 加三個 Secrets：`TELEGRAM_BOT_TOKEN`、`TELEGRAM_CHAT_ID`（和價值線報告同一個 bot）、`PARAMS_TOKEN`（只讀 etf-tools-data）
-  - [ ] Run workflow 填 1 送測試訊息
-  - [ ] cron-job.org 設定週一到週五 15:00 觸發（另一組權杖，只限 etf-tools 的 Actions 讀寫）
+- （無）
 
 ## 可能的下一步（還沒決定）
 
@@ -60,6 +58,7 @@
 ## 例行維護
 
 - 每年手動重新下載一次 FRED 的 USD/TWD 匯率檔（DEXTAUS），更新 `data/seed/USDTWD.csv`。上次更新是 2026-11-18（資料到 2026-11-13），下次約 2027 年 11 月。種子檔最後一天之後的匯率會自動接 Yahoo。
+- 權杖到期前（約 2027-12）換新：`PARAMS_TOKEN`（只讀 etf-tools-data，存在 etf-tools 的 Secrets）、cron-job.org 用的權杖（etf-tools 的 Actions 讀寫，填在 cron-job.org 的 Authorization 標頭）。前者過期時通知會寫「讀不到你的預設參數」，後者過期時通知會變晚。
 - 收到 GitHub「data-check」失敗通知信時，先確認是資料錯誤還是真實行情，再到 `data/known_issues.json` 加 fix 或 ignore。
 
 ## 已決定不做
