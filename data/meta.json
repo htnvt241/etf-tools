@@ -127,8 +127,8 @@
    "kind": "fx",
    "ccy": "TWD",
    "first": "1983-10-03",
-   "last": "2026-12-08",
-   "rows": 10539,
+   "last": "2026-12-09",
+   "rows": 10540,
    "source": "yahoo+fred-seed",
    "fix_version": "7c5ad25f5b"
   },
@@ -177,6 +177,6 @@
    "fix_version": "7c5ad25f5b"
   }
  },
- "updated": "2026-12-10 06:33",
+ "updated": "2026-12-10 08:20",
  "fix_version": "7c5ad25f5b"
 }
