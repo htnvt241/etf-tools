@@ -39,8 +39,8 @@
    "kind": "etf",
    "ccy": "USD",
    "first": "2008-06-26",
-   "last": "2026-12-14",
-   "rows": 4646,
+   "last": "2026-12-15",
+   "rows": 4647,
    "source": "yahoo-chart",
    "fix_version": "7c5ad25f5b"
   },
@@ -50,8 +50,8 @@
    "kind": "etf",
    "ccy": "USD",
    "first": "2010-09-09",
-   "last": "2026-12-14",
-   "rows": 4091,
+   "last": "2026-12-15",
+   "rows": 4092,
    "source": "yahoo-chart",
    "fix_version": "7c5ad25f5b"
   },
@@ -61,8 +61,8 @@
    "kind": "etf",
    "ccy": "USD",
    "first": "1999-03-10",
-   "last": "2026-12-14",
-   "rows": 6985,
+   "last": "2026-12-15",
+   "rows": 6986,
    "source": "yahoo-chart",
    "fix_version": "7c5ad25f5b"
   },
@@ -72,8 +72,8 @@
    "kind": "etf",
    "ccy": "USD",
    "first": "2006-06-21",
-   "last": "2026-12-14",
-   "rows": 5153,
+   "last": "2026-12-15",
+   "rows": 5154,
    "source": "yahoo-chart",
    "fix_version": "7c5ad25f5b"
   },
@@ -83,8 +83,8 @@
    "kind": "etf",
    "ccy": "USD",
    "first": "2007-04-10",
-   "last": "2026-12-14",
-   "rows": 4953,
+   "last": "2026-12-15",
+   "rows": 4954,
    "source": "yahoo-chart",
    "fix_version": "7c5ad25f5b"
   },
@@ -160,8 +160,8 @@
    "kind": "etf",
    "ccy": "USD",
    "first": "2006-06-21",
-   "last": "2026-12-14",
-   "rows": 5153,
+   "last": "2026-12-15",
+   "rows": 5154,
    "source": "yahoo-chart",
    "fix_version": "7c5ad25f5b"
   },
@@ -177,6 +177,6 @@
    "fix_version": "7c5ad25f5b"
   }
  },
- "updated": "2026-12-16 20:19",
+ "updated": "2026-12-17 02:05",
  "fix_version": "7c5ad25f5b"
 }
