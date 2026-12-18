@@ -6,8 +6,8 @@
    "kind": "etf",
    "ccy": "TWD",
    "first": "2003-06-30",
-   "last": "2026-12-17",
-   "rows": 5774,
+   "last": "2026-12-18",
+   "rows": 5775,
    "source": "yahoo-chart+seed",
    "fix_version": "7c5ad25f5b"
   },
@@ -17,8 +17,8 @@
    "kind": "etf",
    "ccy": "TWD",
    "first": "2012-06-29",
-   "last": "2026-12-17",
-   "rows": 3531,
+   "last": "2026-12-18",
+   "rows": 3532,
    "source": "yahoo-chart",
    "fix_version": "7c5ad25f5b"
   },
@@ -28,8 +28,8 @@
    "kind": "etf",
    "ccy": "TWD",
    "first": "2014-10-31",
-   "last": "2026-12-17",
-   "rows": 2955,
+   "last": "2026-12-18",
+   "rows": 2956,
    "source": "yahoo-chart+seed",
    "fix_version": "7c5ad25f5b"
   },
@@ -177,6 +177,6 @@
    "fix_version": "7c5ad25f5b"
   }
  },
- "updated": "2026-12-18 15:01",
+ "updated": "2026-12-18 22:00",
  "fix_version": "7c5ad25f5b"
 }
