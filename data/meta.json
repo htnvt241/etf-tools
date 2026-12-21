@@ -6,8 +6,8 @@
    "kind": "etf",
    "ccy": "TWD",
    "first": "2003-06-30",
-   "last": "2026-12-18",
-   "rows": 5775,
+   "last": "2026-12-21",
+   "rows": 5776,
    "source": "yahoo-chart+seed",
    "fix_version": "7c5ad25f5b"
   },
@@ -17,8 +17,8 @@
    "kind": "etf",
    "ccy": "TWD",
    "first": "2012-06-29",
-   "last": "2026-12-18",
-   "rows": 3532,
+   "last": "2026-12-21",
+   "rows": 3533,
    "source": "yahoo-chart",
    "fix_version": "7c5ad25f5b"
   },
@@ -28,8 +28,8 @@
    "kind": "etf",
    "ccy": "TWD",
    "first": "2014-10-31",
-   "last": "2026-12-18",
-   "rows": 2956,
+   "last": "2026-12-21",
+   "rows": 2957,
    "source": "yahoo-chart+seed",
    "fix_version": "7c5ad25f5b"
   },
@@ -94,8 +94,8 @@
    "kind": "index",
    "ccy": "TWD",
    "first": "1997-07-02",
-   "last": "2026-12-18",
-   "rows": 7221,
+   "last": "2026-12-21",
+   "rows": 7222,
    "source": "yahoo-chart",
    "fix_version": "7c5ad25f5b"
   },
@@ -149,8 +149,8 @@
    "kind": "index",
    "ccy": "TWD",
    "first": "2003-01-02",
-   "last": "2026-12-18",
-   "rows": 5898,
+   "last": "2026-12-21",
+   "rows": 5899,
    "source": "twse",
    "fix_version": "7c5ad25f5b"
   },
@@ -177,6 +177,6 @@
    "fix_version": "7c5ad25f5b"
   }
  },
- "updated": "2026-12-19 14:07",
+ "updated": "2026-12-21 15:01",
  "fix_version": "7c5ad25f5b"
 }
