@@ -1,9 +1,15 @@
 {
- "checked": "2026-12-29 12:24",
+ "checked": "2026-12-29 15:01",
  "status": "ok",
  "new": [],
  "blocked": [],
  "stale": [
+  {
+   "ticker": "006208",
+   "type": "lag",
+   "date": "2026-12-28",
+   "detail": "TWII 這天有交易，006208 沒有資料（資料源可能還沒補上）"
+  },
   {
    "ticker": "006208",
    "type": "lag",
