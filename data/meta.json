@@ -94,8 +94,8 @@
    "kind": "index",
    "ccy": "TWD",
    "first": "1997-07-02",
-   "last": "2026-12-30",
-   "rows": 7228,
+   "last": "2026-12-31",
+   "rows": 7229,
    "source": "yahoo-chart",
    "fix_version": "7c5ad25f5b"
   },
@@ -149,8 +149,8 @@
    "kind": "index",
    "ccy": "TWD",
    "first": "2003-01-02",
-   "last": "2026-12-30",
-   "rows": 5905,
+   "last": "2026-12-31",
+   "rows": 5906,
    "source": "twse",
    "fix_version": "7c5ad25f5b"
   },
@@ -177,6 +177,6 @@
    "fix_version": "7c5ad25f5b"
   }
  },
- "updated": "2026-12-31 11:03",
+ "updated": "2026-12-31 15:01",
  "fix_version": "7c5ad25f5b"
 }
